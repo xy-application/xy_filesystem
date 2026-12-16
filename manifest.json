@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_filesystem",
   "name": "文件与压缩包管理 (File & Archive)",
-  "version": "0.53.0",
+  "version": "0.56.0",
   "group": "Filesystem",
   "group_icon": "📁",
   "description": "提供文件与文件夹的新建、复制、移动、安全删除/回收站、占用检测、大文本读写、7z/Zip 打包解压及文件夹监视功能",
@@ -19,7 +19,14 @@
         "zip",
         "tar",
         "压缩",
-        "解压"
+        "解压",
+        "压缩文件",
+        "打包",
+        "7z",
+        "gz",
+        "archive",
+        "compress_file",
+        "通配符"
       ],
       "fields": [
         {
@@ -61,13 +68,38 @@
           "name": "format",
           "display_name": "归档格式",
           "intrinsic_type": "Enum",
+          "enum_type": "ArchiveFormat",
           "group": "压缩参数",
-          "default_type": "String",
+          "default_type": "Enum",
           "default_value": "zip",
           "presets": [
             "zip",
+            "7z",
             "tar",
-            "tar.gz"
+            "tar.gz",
+            "tar.zst"
+          ],
+          "preset_items": [
+            {
+              "id": "zip",
+              "display_title": "Zip 压缩包 (.zip)"
+            },
+            {
+              "id": "7z",
+              "display_title": "7-Zip 压缩包 (.7z)"
+            },
+            {
+              "id": "tar",
+              "display_title": "Tar 归档 (.tar)"
+            },
+            {
+              "id": "tar.gz",
+              "display_title": "Tar.Gz 压缩包 (.tar.gz)"
+            },
+            {
+              "id": "tar.zst",
+              "display_title": "Tar.Zst 压缩包 (.tar.zst)"
+            }
           ],
           "description": "压缩格式"
         },
@@ -113,7 +145,41 @@
           "description": "是否允许覆盖"
         }
       ],
-      "output_type": "bool"
+      "output_type": "bool",
+      "aliases": [
+        "压缩文件",
+        "打包归档",
+        "创建压缩包",
+        "解压文件",
+        "提取归档",
+        "制作zip",
+        "壓縮檔案",
+        "打包歸檔",
+        "建立壓縮包",
+        "解壓檔案",
+        "提取歸檔",
+        "製作zip",
+        "compress file",
+        "create archive",
+        "zip file",
+        "extract archive",
+        "decompress",
+        "archive files",
+        "ファイルを圧縮",
+        "アーカイブ作成",
+        "ZIP作成",
+        "解凍",
+        "파일 압축",
+        "압축 파일 생성",
+        "아카이브",
+        "압축 풀기",
+        "datei komprimieren",
+        "archiv erstellen",
+        "entpacken",
+        "compresser le fichier",
+        "créer une archive",
+        "décompresser"
+      ]
     },
     {
       "tag": "CopyFile",
@@ -125,7 +191,13 @@
         "filesystem",
         "copy",
         "file",
-        "复制文件"
+        "复制文件",
+        "文件复制",
+        "复制目录",
+        "拷贝",
+        "copy file",
+        "copy_file",
+        "duplicate"
       ],
       "fields": [
         {
@@ -162,7 +234,37 @@
           "description": "目标文件名，留空保留原名"
         }
       ],
-      "output_type": "bool"
+      "output_type": "bool",
+      "aliases": [
+        "复制文件",
+        "复制目录",
+        "拷贝文件",
+        "文件备份",
+        "复制文件夹",
+        "複製檔案",
+        "複製目錄",
+        "拷貝檔案",
+        "檔案備份",
+        "複製資料夾",
+        "copy file",
+        "duplicate file",
+        "copy directory",
+        "clone file",
+        "backup file",
+        "ファイルコピー",
+        "ディレクトリコピー",
+        "複製",
+        "파일 복사",
+        "디렉토리 복사",
+        "폴더 복사",
+        "파일 복제",
+        "datei kopieren",
+        "verzeichnis kopieren",
+        "ordner kopieren",
+        "copier le fichier",
+        "dupliquer le fichier",
+        "copier le répertoire"
+      ]
     },
     {
       "tag": "CreateFolder",
@@ -175,7 +277,12 @@
         "folder",
         "create",
         "mkdir",
-        "创建文件夹"
+        "创建文件夹",
+        "新建目录",
+        "建文件夹",
+        "create folder",
+        "create_folder",
+        "make directory"
       ],
       "fields": [
         {
@@ -203,7 +310,28 @@
           "description": "若文件夹已存在是否清空"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "创建文件夹",
+        "新建文件夹",
+        "创建目录",
+        "新建目录",
+        "建立資料夾",
+        "新建資料夾",
+        "建立目錄",
+        "create folder",
+        "make directory",
+        "new folder",
+        "create directory",
+        "フォルダ作成",
+        "ディレクトリ作成",
+        "폴더 생성",
+        "디렉토리 생성",
+        "ordner erstellen",
+        "verzeichnis erstellen",
+        "créer un dossier",
+        "créer un répertoire"
+      ]
     },
     {
       "tag": "DeleteFile",
@@ -217,7 +345,13 @@
         "remove",
         "trash",
         "recycle",
-        "删除文件"
+        "删除文件",
+        "删除目录",
+        "粉碎文件",
+        "回收站",
+        "delete file",
+        "delete_file",
+        "remove file"
       ],
       "fields": [
         {
@@ -258,7 +392,34 @@
           "description": "是否包含子项彻底删除"
         }
       ],
-      "output_type": "bool"
+      "output_type": "bool",
+      "aliases": [
+        "删除文件",
+        "删除目录",
+        "移入回收站",
+        "彻底删除",
+        "清理文件",
+        "刪除檔案",
+        "刪除目錄",
+        "徹底刪除",
+        "清理檔案",
+        "delete file",
+        "remove file",
+        "trash file",
+        "move to trash",
+        "permanent delete",
+        "ファイル削除",
+        "ゴミ箱へ移動",
+        "完全削除",
+        "파일 삭제",
+        "휴지통으로 이동",
+        "영구 삭제",
+        "datei löschen",
+        "in den papierkorb",
+        "endgültig löschen",
+        "supprimer le fichier",
+        "mettre à la corbeille"
+      ]
     },
     {
       "tag": "DirectoryIterator",
@@ -271,7 +432,13 @@
         "directory",
         "iterate",
         "list",
-        "遍历目录"
+        "遍历目录",
+        "文件列表",
+        "搜索文件",
+        "目录迭代",
+        "directory iterator",
+        "directory_iterator",
+        "list_dir"
       ],
       "fields": [
         {
@@ -302,14 +469,33 @@
           "name": "extensions",
           "display_name": "扩展名过滤",
           "intrinsic_type": "Enum",
+          "enum_type": "FileExtensionFilter",
           "group": "过滤规则",
-          "default_type": "String",
+          "default_type": "Enum",
           "default_value": "*",
           "presets": [
             "*",
             "txt",
             "png,jpg",
             "csv"
+          ],
+          "preset_items": [
+            {
+              "id": "*",
+              "display_title": "* (全部文件)"
+            },
+            {
+              "id": "txt",
+              "display_title": "txt (纯文本文件)"
+            },
+            {
+              "id": "png,jpg",
+              "display_title": "png,jpg (常用图像)"
+            },
+            {
+              "id": "csv",
+              "display_title": "csv (表格数据)"
+            }
           ],
           "description": "文件后缀过滤"
         },
@@ -328,7 +514,34 @@
           "description": "是否在后台异步遍历"
         }
       ],
-      "output_type": "Array"
+      "output_type": "Array",
+      "aliases": [
+        "遍历目录",
+        "遍历文件夹",
+        "获取目录文件",
+        "文件搜索",
+        "列出文件",
+        "遍歷目錄",
+        "遍歷資料夾",
+        "取得目錄檔案",
+        "檔案搜尋",
+        "列出檔案",
+        "directory iterator",
+        "list directory",
+        "scan folder",
+        "search files",
+        "find files in directory",
+        "ディレクトリ参照",
+        "ファイル一覧",
+        "フォルダ検索",
+        "디렉토리 순회",
+        "폴더 파일 목록",
+        "파일 검색",
+        "verzeichnis durchsuchen",
+        "dateien auflisten",
+        "parcourir le répertoire",
+        "lister les fichiers"
+      ]
     },
     {
       "tag": "FileLock",
@@ -342,7 +555,13 @@
         "lock",
         "busy",
         "check",
-        "文件占用"
+        "文件占用",
+        "文件锁",
+        "等待解锁",
+        "file lock",
+        "file_lock",
+        "check lock",
+        "file busy"
       ],
       "fields": [
         {
@@ -371,7 +590,28 @@
           "description": "等待解锁的最大毫秒数"
         }
       ],
-      "output_type": "bool"
+      "output_type": "bool",
+      "aliases": [
+        "文件占用检测",
+        "检查文件占用",
+        "等待文件解锁",
+        "文件锁定测试",
+        "檔案占用檢測",
+        "檢查檔案占用",
+        "等待檔案解鎖",
+        "check file lock",
+        "wait file unlock",
+        "file in use",
+        "is file locked",
+        "ファイルロック確認",
+        "ファイル使用中確認",
+        "파일 잠금 확인",
+        "파일 사용 중 확인",
+        "datei-sperre prüfen",
+        "datei in benutzung",
+        "vérifier le verrouillage du fichier",
+        "fichier en cours d'utilisation"
+      ]
     },
     {
       "tag": "FileQuery",
@@ -384,7 +624,14 @@
         "query",
         "exist",
         "size",
-        "文件查询"
+        "文件查询",
+        "查询文件",
+        "文件是否存在",
+        "文件属性",
+        "文件匹配",
+        "file query",
+        "file_query",
+        "check file"
       ],
       "fields": [
         {
@@ -402,9 +649,10 @@
           "name": "option",
           "display_name": "查询类型",
           "intrinsic_type": "Enum",
+          "enum_type": "FileQueryOption",
           "required": true,
           "group": "查询目标",
-          "default_type": "String",
+          "default_type": "Enum",
           "default_value": "exists",
           "presets": [
             "exists",
@@ -413,22 +661,88 @@
             "is_file",
             "modified_time"
           ],
+          "preset_items": [
+            {
+              "id": "exists",
+              "display_title": "exists (检查是否存在)"
+            },
+            {
+              "id": "size",
+              "display_title": "size (获取文件大小)"
+            },
+            {
+              "id": "is_dir",
+              "display_title": "is_dir (判断是否为目录)"
+            },
+            {
+              "id": "is_file",
+              "display_title": "is_file (判断是否为普通文件)"
+            },
+            {
+              "id": "modified_time",
+              "display_title": "modified_time (获取最后修改时间)"
+            }
+          ],
           "description": "查询属性类型"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "查询文件",
+        "检查文件存在",
+        "文件属性",
+        "判断文件",
+        "匹配文件",
+        "文件大小查询",
+        "查詢檔案",
+        "檢查檔案存在",
+        "檔案屬性",
+        "判斷檔案",
+        "匹配檔案",
+        "檔案大小查詢",
+        "file query",
+        "file exists",
+        "check file exists",
+        "file size",
+        "file attributes",
+        "query file",
+        "ファイル属性確認",
+        "ファイル存在確認",
+        "ファイルサイズ取得",
+        "파일 속성 조회",
+        "파일 존재 확인",
+        "파일 크기 조회",
+        "datei-eigenschaften",
+        "datei existiert",
+        "dateigröße abfragen",
+        "propriétés du fichier",
+        "vérifier l'existence du fichier"
+      ]
     },
     {
       "tag": "FileRead",
       "display_name": "读取完整文件 (FileRead)",
       "icon": "📖",
       "platforms": "All",
-      "description": "读取指定文件的全部内容为文本或二进制数据",
+      "description": "读取指定文件的全部内容为文本、二进制或图像对象",
       "keywords": [
         "filesystem",
         "read",
         "file",
-        "读取文件"
+        "读取文件",
+        "加载图片",
+        "ImageLoad",
+        "文件内容",
+        "加载文件",
+        "file_read",
+        "read_file",
+        "load_file",
+        "读取图片",
+        "载入图片",
+        "打开图片",
+        "image_load",
+        "load_image",
+        "read_image"
       ],
       "fields": [
         {
@@ -441,21 +755,105 @@
           "default_value": "",
           "presets": [],
           "description": "目标读取文件"
+        },
+        {
+          "name": "read_mode",
+          "display_name": "读取模式",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "读取配置",
+          "default_type": "String",
+          "default_value": "as_binary",
+          "presets": [
+            "as_binary",
+            "as_text",
+            "as_image"
+          ],
+          "preset_items": [
+            {
+              "id": "as_binary",
+              "display_title": "as_binary (原始字节)"
+            },
+            {
+              "id": "as_text",
+              "display_title": "as_text (UTF-8 文本)"
+            },
+            {
+              "id": "as_image",
+              "display_title": "as_image (图像对象)"
+            }
+          ],
+          "description": "读取模式: as_binary(原始字节), as_text(UTF-8文本，非文本文件请用as_binary), as_image(图像对象)"
         }
       ],
-      "output_type": "string"
+      "output_type": "Bytes",
+      "aliases": [
+        "读取文件",
+        "读文件",
+        "获取文件内容",
+        "载入文件",
+        "文件读取",
+        "讀取檔案",
+        "讀檔案",
+        "取得檔案內容",
+        "載入檔案",
+        "檔案讀取",
+        "file read",
+        "read file",
+        "read file bytes",
+        "load file content",
+        "read file data",
+        "ファイル読み込み",
+        "ファイル読取",
+        "ファイル内容取得",
+        "파일 읽기",
+        "파일 내용 읽기",
+        "파일 데이터 읽기",
+        "datei lesen",
+        "dateiinhalt lesen",
+        "datei laden",
+        "lire le fichier",
+        "lire le contenu du fichier",
+        "charger le fichier",
+        "加载图片",
+        "读取图片",
+        "载入图片",
+        "打开图片",
+        "导入图片",
+        "图片加载",
+        "load image",
+        "read image",
+        "open image",
+        "import image",
+        "image load",
+        "ImageLoad"
+      ]
     },
     {
       "tag": "FileWrite",
       "display_name": "写入文件内容 (FileWrite)",
       "icon": "💾",
       "platforms": "All",
-      "description": "将文本或数据写入保存到指定文件，支持覆盖或追加写入",
+      "description": "将文本、数据、图像或 PDF 导出保存到指定文件",
       "keywords": [
         "filesystem",
         "write",
         "file",
-        "写入文件"
+        "写入文件",
+        "保存图片",
+        "ImageSave",
+        "保存文件",
+        "写文件",
+        "创建文件",
+        "file_write",
+        "write_file",
+        "save_file",
+        "导出图片",
+        "写图片",
+        "存图",
+        "image_save",
+        "save_image",
+        "write_image"
       ],
       "fields": [
         {
@@ -479,7 +877,8 @@
           "default_value": "output.txt",
           "presets": [
             "output.txt",
-            "log.txt"
+            "log.txt",
+            "screenshot.png"
           ],
           "description": "文件名"
         },
@@ -492,89 +891,89 @@
           "default_type": "String",
           "default_value": "",
           "presets": [],
-          "description": "待写入的数据"
-        }
-      ],
-      "output_type": "bool"
-    },
-    {
-      "tag": "ImageLoad",
-      "display_name": "加载图像数据 (ImageLoad)",
-      "icon": "📥",
-      "platforms": "All",
-      "description": "从电脑本地磁盘快速读取并打开图片文件",
-      "keywords": [
-        "filesystem",
-        "image",
-        "load",
-        "加载图片"
-      ],
-      "fields": [
-        {
-          "name": "file",
-          "display_name": "图片文件路径",
-          "intrinsic_type": "Path",
-          "required": true,
-          "group": "图片路径",
-          "default_type": "Path",
-          "default_value": "",
-          "presets": [],
-          "description": "图像文件路径"
-        }
-      ],
-      "output_type": "Image"
-    },
-    {
-      "tag": "ImageSave",
-      "display_name": "保存图像文件 (ImageSave)",
-      "icon": "📤",
-      "platforms": "All",
-      "description": "将当前内存中的图片保存到本地磁盘文件中",
-      "keywords": [
-        "filesystem",
-        "image",
-        "save",
-        "保存图片"
-      ],
-      "fields": [
-        {
-          "name": "folder",
-          "display_name": "存储目录",
-          "intrinsic_type": "Path",
-          "required": true,
-          "group": "存储目标",
-          "default_type": "Path",
-          "default_value": "",
-          "presets": [],
-          "description": "目标保存目录"
+          "description": "待写入的数据、文本、字节或图像对象"
         },
         {
-          "name": "filename",
-          "display_name": "文件名称",
+          "name": "write_mode",
+          "display_name": "写入模式",
           "intrinsic_type": "String",
-          "required": true,
-          "group": "存储目标",
+          "required": false,
+          "group": "写入配置",
           "default_type": "String",
-          "default_value": "screenshot.png",
+          "default_value": "as_auto",
           "presets": [
-            "screenshot.png",
-            "capture.jpg"
+            "as_auto",
+            "as_binary",
+            "as_text",
+            "as_image",
+            "as_pdf"
           ],
-          "description": "输出图像文件名"
-        },
-        {
-          "name": "image",
-          "display_name": "图像对象引用",
-          "intrinsic_type": "Image",
-          "required": true,
-          "group": "图像来源",
-          "default_type": "Image",
-          "default_value": "",
-          "presets": [],
-          "description": "上游生成的 Image 对象"
+          "preset_items": [
+            {
+              "id": "as_auto",
+              "display_title": "as_auto (根据扩展名自动识别)"
+            },
+            {
+              "id": "as_binary",
+              "display_title": "as_binary (二进制字节)"
+            },
+            {
+              "id": "as_text",
+              "display_title": "as_text (文本格式)"
+            },
+            {
+              "id": "as_image",
+              "display_title": "as_image (图像格式)"
+            },
+            {
+              "id": "as_pdf",
+              "display_title": "as_pdf (PDF 文档)"
+            }
+          ],
+          "description": "写入模式: as_auto(自动根据内容/后缀推导), as_binary(字节流), as_text(文本), as_image(图像), as_pdf(PDF文档)"
         }
       ],
-      "output_type": "bool"
+      "output_type": "Path",
+      "aliases": [
+        "写入文件",
+        "写文件",
+        "保存文件",
+        "导出文件",
+        "存储文件",
+        "寫入檔案",
+        "寫檔案",
+        "儲存檔案",
+        "匯出檔案",
+        "file write",
+        "write file",
+        "save file",
+        "write data to file",
+        "dump file",
+        "ファイル書き込み",
+        "ファイル保存",
+        "ファイル出力",
+        "파일 쓰기",
+        "파일 저장",
+        "파일 내보내기",
+        "datei schreiben",
+        "datei speichern",
+        "daten in datei schreiben",
+        "écrire dans le fichier",
+        "enregistrer le fichier",
+        "sauvegarder le fichier",
+        "保存图片",
+        "导出图片",
+        "写图片",
+        "存图",
+        "存储图片",
+        "图片保存",
+        "save image",
+        "export image",
+        "write image",
+        "dump image",
+        "image save",
+        "ImageSave"
+      ]
     },
     {
       "tag": "MoveFile",
@@ -587,7 +986,12 @@
         "move",
         "rename",
         "cut",
-        "移动文件"
+        "移动文件",
+        "重命名文件",
+        "剪切文件",
+        "移动目录",
+        "move file",
+        "move_file"
       ],
       "fields": [
         {
@@ -636,7 +1040,40 @@
           "description": "已存在时是否允许覆盖"
         }
       ],
-      "output_type": "bool"
+      "output_type": "bool",
+      "aliases": [
+        "移动文件",
+        "重命名文件",
+        "剪切文件",
+        "移动目录",
+        "重命名目录",
+        "剪切文件夹",
+        "移动文件夹",
+        "移動檔案",
+        "重命名檔案",
+        "剪切檔案",
+        "移動目錄",
+        "重命名目錄",
+        "剪切資料夾",
+        "移動資料夾",
+        "move file",
+        "rename file",
+        "cut file",
+        "move directory",
+        "rename directory",
+        "ファイル移動",
+        "ファイル名変更",
+        "移動",
+        "파일 이동",
+        "파일 이름 변경",
+        "이동",
+        "datei verschieben",
+        "datei umbenennen",
+        "verschieben",
+        "déplacer le fichier",
+        "renommer le fichier",
+        "déplacer"
+      ]
     },
     {
       "tag": "ReadLines",
@@ -648,7 +1085,11 @@
         "filesystem",
         "read",
         "lines",
-        "按行读取"
+        "按行读取",
+        "读取文本行",
+        "读行",
+        "read lines",
+        "read_lines"
       ],
       "fields": [
         {
@@ -677,7 +1118,28 @@
           "description": "是否后台异步读取"
         }
       ],
-      "output_type": "Array"
+      "output_type": "Array",
+      "aliases": [
+        "按行读取",
+        "按行读取文本",
+        "逐行读取",
+        "读取多行",
+        "按行讀取",
+        "按行讀取文字",
+        "逐行讀取",
+        "讀取多行",
+        "read lines",
+        "read text lines",
+        "read_lines",
+        "行読み込み",
+        "テキスト行取得",
+        "줄 단위 읽기",
+        "텍스트 줄 읽기",
+        "zeilen lesen",
+        "textzeilen lesen",
+        "lire les lignes",
+        "lire les lignes de texte"
+      ]
     },
     {
       "tag": "StandardPath",
@@ -691,28 +1153,100 @@
         "standard",
         "desktop",
         "documents",
-        "系统路径"
+        "系统路径",
+        "标准路径",
+        "桌面路径",
+        "下载路径",
+        "文档路径",
+        "standard path",
+        "standard_path",
+        "downloads"
       ],
       "fields": [
         {
           "name": "value",
           "display_name": "标准目录类型",
-          "intrinsic_type": "String",
+          "intrinsic_type": "Enum",
+          "enum_type": "KnownFolder",
           "required": true,
           "group": "目录类型",
-          "default_type": "String",
+          "default_type": "Enum",
           "default_value": "Desktop",
           "presets": [
             "Desktop",
             "Documents",
             "Downloads",
+            "Pictures",
+            "Music",
             "AppData",
+            "LocalAppData",
             "Temp"
+          ],
+          "preset_items": [
+            {
+              "id": "Desktop",
+              "display_title": "桌面 (Desktop)"
+            },
+            {
+              "id": "Documents",
+              "display_title": "文档 (Documents)"
+            },
+            {
+              "id": "Downloads",
+              "display_title": "下载 (Downloads)"
+            },
+            {
+              "id": "Pictures",
+              "display_title": "图片 (Pictures)"
+            },
+            {
+              "id": "Music",
+              "display_title": "音乐 (Music)"
+            },
+            {
+              "id": "AppData",
+              "display_title": "AppData Roaming (应用数据)"
+            },
+            {
+              "id": "LocalAppData",
+              "display_title": "LocalAppData (本地数据)"
+            },
+            {
+              "id": "Temp",
+              "display_title": "Temp (临时文件)"
+            }
           ],
           "description": "已知标准目录类型"
         }
       ],
-      "output_type": "string"
+      "output_type": "Path",
+      "aliases": [
+        "获取标准路径",
+        "获取桌面路径",
+        "获取下载路径",
+        "获取文档路径",
+        "系统特殊目录",
+        "取得標準路徑",
+        "取得桌面路徑",
+        "取得下載路徑",
+        "取得文件路徑",
+        "系統特殊目錄",
+        "standard path",
+        "get desktop path",
+        "get downloads path",
+        "get documents path",
+        "system path",
+        "標準パス取得",
+        "デスクトップパス",
+        "ダウンロードパス",
+        "표준 경로 조회",
+        "바탕화면 경로",
+        "다운로드 경로",
+        "standardpfad",
+        "systempfad",
+        "chemin standard",
+        "chemin du bureau"
+      ]
     },
     {
       "tag": "TempFile",
@@ -725,7 +1259,12 @@
         "temp",
         "file",
         "temporary",
-        "临时文件"
+        "临时文件",
+        "临时目录",
+        "生成临时文件",
+        "temp file",
+        "temp_file",
+        "tmpfile"
       ],
       "fields": [
         {
@@ -769,7 +1308,32 @@
           "description": "是否为临时目录"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "生成临时文件",
+        "创建临时文件",
+        "临时文件夹",
+        "临时路径",
+        "產生暫存檔案",
+        "建立暫存檔案",
+        "暫存資料夾",
+        "暫存路徑",
+        "temp file",
+        "temporary file",
+        "temp directory",
+        "create temp file",
+        "tmp file",
+        "一時ファイル生成",
+        "テンポラリ作成",
+        "仮ファイル",
+        "임시 파일 생성",
+        "임시 디렉토리 생성",
+        "임시 폴더",
+        "temporäre datei",
+        "temp pfad",
+        "fichier temporaire",
+        "créer un fichier temporaire"
+      ]
     },
     {
       "tag": "WatchFolder",
@@ -783,7 +1347,14 @@
         "folder",
         "notify",
         "monitor",
-        "监视文件夹"
+        "监视文件夹",
+        "监听文件夹",
+        "监控目录",
+        "文件变更",
+        "文件监控",
+        "watch folder",
+        "watch_folder",
+        "monitor directory"
       ],
       "fields": [
         {
@@ -801,14 +1372,33 @@
           "name": "event_type",
           "display_name": "监听事件类型",
           "intrinsic_type": "Enum",
+          "enum_type": "WatchFolderEventType",
           "group": "监听规则",
-          "default_type": "String",
+          "default_type": "Enum",
           "default_value": "all",
           "presets": [
             "all",
             "created",
             "modified",
             "deleted"
+          ],
+          "preset_items": [
+            {
+              "id": "all",
+              "display_title": "all (监控所有变动)"
+            },
+            {
+              "id": "created",
+              "display_title": "created (新建文件/文件夹)"
+            },
+            {
+              "id": "modified",
+              "display_title": "modified (修改文件/文件夹)"
+            },
+            {
+              "id": "deleted",
+              "display_title": "deleted (删除文件/文件夹)"
+            }
           ],
           "description": "事件过滤"
         },
@@ -827,7 +1417,29 @@
           "description": "最长阻塞监听时间"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "监听文件夹",
+        "监控目录",
+        "监听文件变更",
+        "目录监控",
+        "監聽資料夾",
+        "監控目錄",
+        "監聽檔案變更",
+        "目錄監控",
+        "watch folder",
+        "monitor folder",
+        "directory watcher",
+        "folder event",
+        "フォルダ監視",
+        "ディレクトリモニタ",
+        "폴더 감시",
+        "디렉토리 모니터링",
+        "ordner überwachen",
+        "verzeichnis überwachen",
+        "surveiller le dossier",
+        "surveiller le répertoire"
+      ]
     }
   ]
 }

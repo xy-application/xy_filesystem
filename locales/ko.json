@@ -1,6 +1,6 @@
 {
   "name": "파일 및 압축 파일 관리",
-  "description": "파일/폴더 생성, 복사, 이동, 휴지통 안전 삭제, 점유 잠금 확인, 대용량 텍스트 읽기/쓰기, 7z/Zip 압축/풀기 및 폴더 모니터링 기능을 제공합니다.",
+  "description": "파일/폴더 생성, 복사, 이동, 휴지통 안전 삭제, 점유 잠금 확인, 대용량 텍스트/이미지 IO, PDF 내보내기, 7z/Zip 압축/풀기 및 폴더 모니터링 기능을 제공합니다.",
   "group": "파일 시스템",
   "actions": {
     "CompressFile": {
@@ -33,19 +33,11 @@
     },
     "FileRead": {
       "display_name": "파일 읽기 (FileRead)",
-      "description": "파일의 전체 내용을 텍스트 또는 바이너리 데이터로 읽어옵니다."
+      "description": "파일의 전체 내용을 텍스트, 바이너리 또는 이미지 객체로 읽어옵니다."
     },
     "FileWrite": {
       "display_name": "파일 쓰기 (FileWrite)",
-      "description": "텍스트나 바이너리 데이터를 파일에 저장합니다."
-    },
-    "ImageLoad": {
-      "display_name": "이미지 로드 (ImageLoad)",
-      "description": "디스크에서 이미지 파일을 읽어 메모리 이미지 객체로 변환합니다."
-    },
-    "ImageSave": {
-      "display_name": "이미지 저장 (ImageSave)",
-      "description": "메모리 이미지 객체를 디스크에 저장하거나 PDF로 직접 출력합니다."
+      "description": "텍스트, 바이너리, 이미지 객체 또는 PDF 문서를 지정한 파일에 저장합니다."
     },
     "MoveFile": {
       "display_name": "파일 이동 (MoveFile)",

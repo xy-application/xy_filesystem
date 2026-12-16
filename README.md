@@ -1,23 +1,25 @@
 # 📁 官方文件系统与归档压缩套件 (File System & Archive Suite)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.53.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.56.0-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Filesystem-yellow.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-All-green.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)
 
-专为工业级自动化流程与 RPA 设计的文件系统读写、目录迭代、安全回收站删除、移动与重命名、文件占用检测、临时文件创建、文件夹事件监视、数据归档及图像存取套件。
+专为工业级自动化流程与 RPA 设计的文件系统读写、目录迭代、安全回收站删除、移动与重命名、文件占用检测、临时文件创建、文件夹事件监视、数据归档及图像/PDF 存取套件。
 
 ---
 
 ## 📖 简介 (Overview)
 
 `xy_filesystem` 提供了跨平台的底层文件系统操作能力：
-- **流式与批量 IO 处理**：支持完整文件二进制/文本读取（`FileRead`）、覆盖与追加写入（`FileWrite`），以及对大体积文本按行高效解析（`ReadLines`）。
+- **流式与多模式 IO 处理**：支持完整文件读取（`FileRead`，支持 `as_binary` 二进制、`as_text` 文本及 `as_image` 图像加载）、写入导出（`FileWrite`，支持 `as_auto` 自动推导、`as_binary` 字节、`as_text` 文本、`as_image` 图像编码及 `as_pdf` 文档导出），以及对大体积文本按行高效解析（`ReadLines`）。
 - **完整文件管理与安全机制**：支持跨目录文件/目录拷贝（`CopyFile`）、移动与重命名（`MoveFile`）、新建多级目录（`CreateFolder`）、安全回收站删除与强制粉碎（`DeleteFile`）、属性探测（`FileQuery`）及系统标准路径解析（`StandardPath`）。
 - **高级 RPA 自动化集成**：支持进程独占文件占用检测与超时解锁等待（`FileLock`）、高安全临时文件与目录生成（`TempFile`）、实时文件夹文件变动事件监视（`WatchFolder`）。
 - **目录遍历引擎**：支持同步与异步后台迭代、深层递归遍历及多后缀通配符过滤（`DirectoryIterator`）。
 - **工业级压缩归档**：集成 Zip、7z、Tar、Tar.gz、Tar.zst 多种主流压缩算法，支持 0~9 压缩级别与密码保护（`CompressFile`）。
-- **视觉自动化生态集成**：专门为截图与机器视觉流水线提供内存图像对象的高速加载（`ImageLoad`）与本地持久化/无缝导出 PDF（`ImageSave`）。
+
+> [!NOTE]
+> 架构重构说明：原 `ImageLoad` 已整合入 `FileRead`（`read_mode = "as_image"`），原 `ImageSave` 已整合入 `FileWrite`（`write_mode = "as_image"` / `"as_pdf"`）。旧版数据库工作流通过 `v50003` 机制自动平滑升级。
 
 ---
 
@@ -32,10 +34,8 @@
 | `DirectoryIterator` | 遍历目录文件 | 递归或单层遍历指定文件夹中的子文件与子目录，支持后缀过滤与异步 | `Array` |
 | `FileLock` | 文件占用检测 | 检测文件是否正被 Excel、Word 或其他外部进程独占锁定，支持超时等待解锁 | `bool` |
 | `FileQuery` | 查询文件属性/匹配 | 检测文件是否存在、查询大小、判断是否为目录或最后修改时间 | `string` |
-| `FileRead` | 读取完整文件 | 读取文件全部内容为文本字符串或原始二进制字节流 | `string` |
-| `FileWrite` | 写入文件内容 | 向指定路径覆盖或追加写入文本字符串或二进制内容 | `bool` |
-| `ImageLoad` | 加载图像数据 | 从本地磁盘快速加载位图/PNG/JPEG 为内存 Image 对象 | `Image` |
-| `ImageSave` | 保存图像文件 | 将当前内存中的 Image 对象编码并持久化保存至本地磁盘或 PDF | `bool` |
+| `FileRead` | 读取完整文件 | 读取文件全部内容为原始字节流 (`Bytes`)、文本字符串 (`String`) 或图像位图 (`Image`) | `Bytes` / `String` / `Image` |
+| `FileWrite` | 写入文件内容 | 向指定路径写入文本、二进制数据、编码图像或导出 PDF，支持重名冲突自动解决 | `Path` |
 | `MoveFile` | 移动/重命名文件 | 将文件或文件夹移动到新目录或重命名，支持跨盘/跨卷移动 | `bool` |
 | `ReadLines` | 按行读取文本 | 将大型文本文件逐行解析为字符串数组列表，支持异步模式 | `Array` |
 | `StandardPath` | 获取系统标准路径 | 获取系统桌面、用户文档、应用配置或临时文件夹的标准绝对路径 | `string` |

@@ -1,6 +1,6 @@
 {
   "name": "Datei- & Archivverwaltung",
-  "description": "Bietet Datei- und Ordnererstellung, Kopieren, Verschieben, Papierkorblöschung, Sperrprüfung, Text-E/A, 7z/Zip-Archivierung und Ordnerüberwachung.",
+  "description": "Bietet Datei- und Ordnererstellung, Kopieren, Verschieben, Papierkorblöschung, Sperrprüfung, Text/Bild-E/A, PDF-Export, 7z/Zip-Archivierung und Ordnerüberwachung.",
   "group": "Dateisystem",
   "actions": {
     "CompressFile": {
@@ -33,19 +33,11 @@
     },
     "FileRead": {
       "display_name": "Datei lesen (FileRead)",
-      "description": "Liest den gesamten Text- oder Binärinhalt einer Datei vom Datenträger."
+      "description": "Liest Text, Binärdaten oder Bildobjekte aus einer Datei vom Datenträger."
     },
     "FileWrite": {
       "display_name": "Datei schreiben (FileWrite)",
-      "description": "Speichert Text- oder Binärdaten in einer Datei auf der Festplatte."
-    },
-    "ImageLoad": {
-      "display_name": "Bild laden (ImageLoad)",
-      "description": "Lädt Bilddateien vom lokalen Datenträger in Speicher-Bildobjekte."
-    },
-    "ImageSave": {
-      "display_name": "Bild speichern (ImageSave)",
-      "description": "Speichert Bildobjekte auf der Festplatte oder exportiert sie direkt als PDF."
+      "description": "Speichert Text-, Binär-, Bilddaten oder PDF-Dokumente in einer Datei auf der Festplatte."
     },
     "MoveFile": {
       "display_name": "Datei verschieben (MoveFile)",

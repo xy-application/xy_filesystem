@@ -1,6 +1,6 @@
 {
   "name": "File & Archive Management",
-  "description": "Provides file and directory creation, copying, moving, trash deletion, lock detection, text IO, 7z/Zip archiving, and folder monitoring.",
+  "description": "Provides file and directory creation, copying, moving, trash deletion, lock detection, text/image IO, PDF export, 7z/Zip archiving, and folder monitoring.",
   "group": "Filesystem",
   "actions": {
     "CompressFile": {
@@ -33,19 +33,11 @@
     },
     "FileRead": {
       "display_name": "Read File (FileRead)",
-      "description": "Read complete text or binary data from disk into memory."
+      "description": "Read complete text, binary data, or image objects from disk into memory."
     },
     "FileWrite": {
       "display_name": "Write File (FileWrite)",
-      "description": "Save text or binary buffer content to a file on disk."
-    },
-    "ImageLoad": {
-      "display_name": "Load Image (ImageLoad)",
-      "description": "Load image files into memory Image objects."
-    },
-    "ImageSave": {
-      "display_name": "Save Image (ImageSave)",
-      "description": "Save memory Image objects or export directly as PDF files."
+      "description": "Save text, binary buffers, image matrix objects, or export PDF documents to disk."
     },
     "MoveFile": {
       "display_name": "Move File (MoveFile)",

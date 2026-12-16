@@ -1,6 +1,6 @@
 {
   "name": "Gestion de fichiers & d'archives",
-  "description": "Permet la création de fichiers/dossiers, la copie, le déplacement, la suppression vers la corbeille, la vérification de verrou, l'E/S texte, l'archivage 7z/Zip et la surveillance de dossiers.",
+  "description": "Permet la création de fichiers/dossiers, la copie, le déplacement, la suppression vers la corbeille, la vérification de verrou, l'E/S texte/image, l'export PDF, l'archivage 7z/Zip et la surveillance de dossiers.",
   "group": "Système de fichiers",
   "actions": {
     "CompressFile": {
@@ -33,19 +33,11 @@
     },
     "FileRead": {
       "display_name": "Lire fichier (FileRead)",
-      "description": "Lit l'intégralité du contenu texte ou binaire d'un fichier depuis le disque."
+      "description": "Lit du texte, des données binaires ou des objets image depuis le disque."
     },
     "FileWrite": {
       "display_name": "Écrire fichier (FileWrite)",
-      "description": "Enregistre du contenu texte ou binaire dans un fichier sur disque."
-    },
-    "ImageLoad": {
-      "display_name": "Charger image (ImageLoad)",
-      "description": "Charge des fichiers image en objets Image en mémoire."
-    },
-    "ImageSave": {
-      "display_name": "Enregistrer image (ImageSave)",
-      "description": "Enregistre des objets Image sur disque ou les exporte en PDF."
+      "description": "Enregistre du contenu texte, binaire, des objets image ou exporte des documents PDF sur disque."
     },
     "MoveFile": {
       "display_name": "Déplacer fichier (MoveFile)",

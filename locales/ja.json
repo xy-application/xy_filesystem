@@ -1,6 +1,6 @@
 {
   "name": "ファイル・アーカイブ管理",
-  "description": "ファイルとフォルダの作成、コピー、移動、ごみ箱削除、ロック検知、テキスト読込/書込、7z/Zip圧縮解凍、フォルダ監視機能を提供します。",
+  "description": "ファイルとフォルダの作成、コピー、移動、ごみ箱削除、ロック検知、テキスト/画像IO、PDFエクスポート、7z/Zip圧縮解凍、フォルダ監視機能を提供します。",
   "group": "ファイルシステム",
   "actions": {
     "CompressFile": {
@@ -33,19 +33,11 @@
     },
     "FileRead": {
       "display_name": "ファイル読込 (FileRead)",
-      "description": "指定ファイルの全内容をテキストまたはバイナリデータとして読み込みます。"
+      "description": "指定ファイルの全内容をテキスト、バイナリ、または画像オブジェクトとして読み込みます。"
     },
     "FileWrite": {
       "display_name": "ファイル書込 (FileWrite)",
-      "description": "テキストまたはバイナリデータを指定ファイルに保存します。"
-    },
-    "ImageLoad": {
-      "display_name": "画像読込 (ImageLoad)",
-      "description": "ローカルディスクから画像ファイルを高速に読み込みます。"
-    },
-    "ImageSave": {
-      "display_name": "画像保存 (ImageSave)",
-      "description": "メモリ上の画像オブジェクトを保存またはPDFとして直接出力します。"
+      "description": "テキスト、バイナリ、画像オブジェクト、またはPDFドキュメントを指定ファイルに保存します。"
     },
     "MoveFile": {
       "display_name": "ファイル移動 (MoveFile)",
