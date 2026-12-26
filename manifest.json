@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_filesystem",
   "name": "文件与压缩包管理 (File & Archive)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Filesystem",
   "group_icon": "📁",
   "description": "提供文件与文件夹的新建、复制、移动、安全删除/回收站、占用检测、大文本读写、7z/Zip 打包解压及文件夹监视功能",
@@ -1439,6 +1439,399 @@
         "verzeichnis überwachen",
         "surveiller le dossier",
         "surveiller le répertoire"
+      ]
+    },
+    {
+      "tag": "FormatConvert",
+      "display_name": "通用格式转换 (FormatConvert)",
+      "icon": "🔄",
+      "platforms": "All",
+      "description": "将图像、文本、多图或音视频转换为 PDF、PNG/JPG/WebP/ICO、MP4/GIF/MP3/WAV 等目标格式",
+      "keywords": [
+        "filesystem",
+        "convert",
+        "format",
+        "pdf",
+        "image",
+        "video",
+        "audio",
+        "格式转换",
+        "转PDF",
+        "图片转换",
+        "图片转PDF",
+        "视频转换",
+        "音频转换",
+        "视频转GIF",
+        "format_convert",
+        "convert_format"
+      ],
+      "fields": [
+        {
+          "name": "source",
+          "display_name": "源文件/目录/对象",
+          "intrinsic_type": "Path",
+          "required": true,
+          "group": "源与目标",
+          "default_type": "Path",
+          "default_value": "",
+          "presets": [],
+          "description": "待转换的源文件路径、目录路径（批量转换）、通配符（如 *.png、**/*.png）或内存对象（Image/File/Path/Bytes）"
+        },
+        {
+          "name": "target_format",
+          "display_name": "目标格式",
+          "intrinsic_type": "Enum",
+          "enum_type": "TargetFormat",
+          "required": true,
+          "group": "源与目标",
+          "default_type": "Enum",
+          "default_value": "pdf",
+          "presets": [
+            "pdf",
+            "png",
+            "jpg",
+            "webp",
+            "bmp",
+            "tiff",
+            "gif",
+            "ico",
+            "mp4",
+            "mkv",
+            "webm",
+            "mp3",
+            "wav",
+            "aac",
+            "flac"
+          ],
+          "preset_items": [
+            { "id": "pdf", "display_title": "pdf (PDF 文档)" },
+            { "id": "png", "display_title": "png (无损透明图像)" },
+            { "id": "jpg", "display_title": "jpg (JPEG 图像)" },
+            { "id": "webp", "display_title": "webp (WebP 图像)" },
+            { "id": "bmp", "display_title": "bmp (位图)" },
+            { "id": "tiff", "display_title": "tiff (TIFF 图像)" },
+            { "id": "gif", "display_title": "gif (GIF 动图/图像)" },
+            { "id": "ico", "display_title": "ico (图标)" },
+            { "id": "mp4", "display_title": "mp4 (MP4 视频)" },
+            { "id": "mkv", "display_title": "mkv (Matroska 视频)" },
+            { "id": "webm", "display_title": "webm (WebM 视频)" },
+            { "id": "mp3", "display_title": "mp3 (MP3 音频)" },
+            { "id": "wav", "display_title": "wav (WAV 无损音频)" },
+            { "id": "aac", "display_title": "aac (AAC 音频)" },
+            { "id": "flac", "display_title": "flac (FLAC 无损音频)" }
+          ],
+          "description": "输出目标格式扩展名"
+        },
+        {
+          "name": "folder",
+          "display_name": "输出目录",
+          "intrinsic_type": "Path",
+          "required": false,
+          "group": "源与目标",
+          "default_type": "Path",
+          "default_value": "",
+          "presets": [],
+          "description": "输出目录，留空默认保存到源文件同级目录"
+        },
+        {
+          "name": "filename",
+          "display_name": "输出文件名",
+          "intrinsic_type": "String",
+          "required": false,
+          "group": "源与目标",
+          "default_type": "String",
+          "default_value": "",
+          "presets": [],
+          "description": "输出文件名，留空默认沿用源文件名并替换扩展名"
+        },
+        {
+          "name": "page_size",
+          "display_name": "纸张尺寸",
+          "intrinsic_type": "Enum",
+          "enum_type": "PdfPageSize",
+          "group": "PDF 排版",
+          "default_type": "Enum",
+          "default_value": "A4",
+          "presets": ["A4", "A3", "A5", "Letter", "Legal", "Auto"],
+          "preset_items": [
+            { "id": "A4", "display_title": "A4 (210 × 297 mm)" },
+            { "id": "A3", "display_title": "A3 (297 × 420 mm)" },
+            { "id": "A5", "display_title": "A5 (148 × 210 mm)" },
+            { "id": "Letter", "display_title": "Letter (8.5 × 11 in)" },
+            { "id": "Legal", "display_title": "Legal (8.5 × 14 in)" },
+            { "id": "Auto", "display_title": "Auto (按图像原始 DPI 尺寸)" }
+          ],
+          "visible_if": { "field": "target_format", "one_of": ["pdf"] },
+          "description": "PDF 纸张规格"
+        },
+        {
+          "name": "orientation",
+          "display_name": "页面方向",
+          "intrinsic_type": "Enum",
+          "enum_type": "PdfOrientation",
+          "group": "PDF 排版",
+          "default_type": "Enum",
+          "default_value": "Auto",
+          "presets": ["Auto", "Portrait", "Landscape"],
+          "preset_items": [
+            { "id": "Auto", "display_title": "Auto (自动匹配横竖方向)" },
+            { "id": "Portrait", "display_title": "Portrait (纵向)" },
+            { "id": "Landscape", "display_title": "Landscape (横向)" }
+          ],
+          "visible_if": { "field": "target_format", "one_of": ["pdf"] },
+          "description": "PDF 页面方向"
+        },
+        {
+          "name": "fit_mode",
+          "display_name": "缩放模式",
+          "intrinsic_type": "Enum",
+          "enum_type": "PdfFitMode",
+          "group": "PDF 排版",
+          "default_type": "Enum",
+          "default_value": "fit",
+          "presets": ["fit", "fit_width", "actual"],
+          "preset_items": [
+            { "id": "fit", "display_title": "fit (等比缩放填满可打印区域)" },
+            { "id": "fit_width", "display_title": "fit_width (按页面宽度等比适配)" },
+            { "id": "actual", "display_title": "actual (按真实 DPI 尺寸不放大)" }
+          ],
+          "visible_if": { "field": "target_format", "one_of": ["pdf"] },
+          "description": "图像在 PDF 页面中的缩放方式"
+        },
+        {
+          "name": "align",
+          "display_name": "对齐方式",
+          "intrinsic_type": "Enum",
+          "enum_type": "PdfAlign",
+          "group": "PDF 排版",
+          "default_type": "Enum",
+          "default_value": "center",
+          "presets": ["center", "top", "bottom"],
+          "preset_items": [
+            { "id": "center", "display_title": "center (居中)" },
+            { "id": "top", "display_title": "top (置顶，适合发票打印)" },
+            { "id": "bottom", "display_title": "bottom (置底)" }
+          ],
+          "visible_if": { "field": "target_format", "one_of": ["pdf"] },
+          "description": "图像在 PDF 页面中的垂直对齐位置"
+        },
+        {
+          "name": "margin_mm",
+          "display_name": "页边距 (mm)",
+          "intrinsic_type": "String",
+          "group": "PDF 排版",
+          "is_advanced": true,
+          "default_type": "String",
+          "default_value": "10",
+          "presets": ["0", "5", "10", "15"],
+          "visible_if": { "field": "target_format", "one_of": ["pdf"] },
+          "description": "PDF 页面边距（毫米）"
+        },
+        {
+          "name": "dpi",
+          "display_name": "图像 DPI",
+          "intrinsic_type": "String",
+          "group": "PDF 排版",
+          "is_advanced": true,
+          "default_type": "String",
+          "default_value": "96",
+          "presets": ["96", "150", "300"],
+          "visible_if": { "field": "target_format", "one_of": ["pdf"] },
+          "description": "用于计算图像物理尺寸的 DPI"
+        },
+        {
+          "name": "quality",
+          "display_name": "图像质量 (1-100)",
+          "intrinsic_type": "Integer",
+          "group": "图像编码",
+          "default_type": "Number",
+          "default_value": "90",
+          "presets": ["75", "85", "90", "95"],
+          "visible_if": {
+            "field": "target_format",
+            "one_of": ["jpg", "jpeg", "webp", "png", "bmp", "tiff", "ico"]
+          },
+          "description": "有损压缩图像质量 (1-100)"
+        },
+        {
+          "name": "background_color",
+          "display_name": "透明填充底色",
+          "intrinsic_type": "String",
+          "group": "图像编码",
+          "is_advanced": true,
+          "default_type": "String",
+          "default_value": "#FFFFFF",
+          "presets": ["#FFFFFF", "#000000"],
+          "visible_if": {
+            "field": "target_format",
+            "one_of": ["jpg", "jpeg", "bmp"]
+          },
+          "description": "透明图转为不支持透明通道格式时的填充底色"
+        },
+        {
+          "name": "max_dimension",
+          "display_name": "最大边长限制 (px)",
+          "intrinsic_type": "Integer",
+          "group": "图像编码",
+          "is_advanced": true,
+          "default_type": "Number",
+          "default_value": "0",
+          "presets": ["0", "1080", "1920", "2560"],
+          "visible_if": {
+            "field": "target_format",
+            "one_of": ["jpg", "jpeg", "webp", "png", "bmp", "tiff", "ico", "gif"]
+          },
+          "description": "等比缩放的最大宽高像素限制 (0 表示不限制)"
+        },
+        {
+          "name": "video_codec",
+          "display_name": "视频编码器",
+          "intrinsic_type": "Enum",
+          "enum_type": "VideoCodec",
+          "group": "视频转码",
+          "default_type": "Enum",
+          "default_value": "auto",
+          "presets": ["auto", "h264", "h265", "vp9"],
+          "preset_items": [
+            { "id": "auto", "display_title": "auto (自动选择)" },
+            { "id": "h264", "display_title": "h264 (H.264 / AVC)" },
+            { "id": "h265", "display_title": "h265 (H.265 / HEVC)" },
+            { "id": "vp9", "display_title": "vp9 (VP9)" }
+          ],
+          "visible_if": {
+            "field": "target_format",
+            "one_of": ["mp4", "mkv", "mov", "webm", "avi"]
+          },
+          "description": "视频编码器"
+        },
+        {
+          "name": "resolution",
+          "display_name": "目标分辨率",
+          "intrinsic_type": "Enum",
+          "enum_type": "VideoResolution",
+          "group": "视频转码",
+          "default_type": "Enum",
+          "default_value": "original",
+          "presets": ["original", "2160p", "1080p", "720p", "480p"],
+          "preset_items": [
+            { "id": "original", "display_title": "original (保持原分辨率)" },
+            { "id": "2160p", "display_title": "2160p (4K)" },
+            { "id": "1080p", "display_title": "1080p (Full HD)" },
+            { "id": "720p", "display_title": "720p (HD)" },
+            { "id": "480p", "display_title": "480p (SD)" }
+          ],
+          "visible_if": {
+            "field": "target_format",
+            "one_of": ["mp4", "mkv", "mov", "webm", "avi", "gif"]
+          },
+          "description": "目标输出视频高度分辨率"
+        },
+        {
+          "name": "fps",
+          "display_name": "帧率 (FPS)",
+          "intrinsic_type": "Integer",
+          "group": "视频转码",
+          "is_advanced": true,
+          "default_type": "Number",
+          "default_value": "0",
+          "presets": ["0", "24", "30", "60"],
+          "visible_if": {
+            "field": "target_format",
+            "one_of": ["mp4", "mkv", "mov", "webm", "avi", "gif"]
+          },
+          "description": "输出帧率 (0 表示保持原帧率或默认)"
+        },
+        {
+          "name": "crf",
+          "display_name": "画质因子 (CRF)",
+          "intrinsic_type": "Integer",
+          "group": "视频转码",
+          "is_advanced": true,
+          "default_type": "Number",
+          "default_value": "23",
+          "presets": ["18", "23", "28"],
+          "visible_if": {
+            "field": "target_format",
+            "one_of": ["mp4", "mkv", "mov", "webm", "avi"]
+          },
+          "description": "视频编码画质因子 (0-51，数值越小画质越高)"
+        },
+        {
+          "name": "audio_bitrate",
+          "display_name": "音频码率",
+          "intrinsic_type": "Enum",
+          "enum_type": "AudioBitrate",
+          "group": "音频转码",
+          "default_type": "Enum",
+          "default_value": "192k",
+          "presets": ["128k", "192k", "256k", "320k"],
+          "preset_items": [
+            { "id": "128k", "display_title": "128k (标准)" },
+            { "id": "192k", "display_title": "192k (推荐)" },
+            { "id": "256k", "display_title": "256k (高清)" },
+            { "id": "320k", "display_title": "320k (极高)" }
+          ],
+          "visible_if": {
+            "field": "target_format",
+            "one_of": ["mp3", "aac", "m4a", "ogg", "mp4", "mkv", "mov", "webm", "avi"]
+          },
+          "description": "目标音频比特率"
+        },
+        {
+          "name": "sample_rate",
+          "display_name": "采样率 (Hz)",
+          "intrinsic_type": "Enum",
+          "enum_type": "AudioSampleRate",
+          "group": "音频转码",
+          "is_advanced": true,
+          "default_type": "Enum",
+          "default_value": "0",
+          "presets": ["0", "16000", "44100", "48000"],
+          "preset_items": [
+            { "id": "0", "display_title": "0 (保持原采样率)" },
+            { "id": "16000", "display_title": "16000 Hz (语音识别)" },
+            { "id": "44100", "display_title": "44100 Hz (CD 标准)" },
+            { "id": "48000", "display_title": "48000 Hz (视频标准)" }
+          ],
+          "visible_if": {
+            "field": "target_format",
+            "one_of": ["mp3", "wav", "aac", "m4a", "flac", "ogg"]
+          },
+          "description": "音频采样率 (Hz)"
+        },
+        {
+          "name": "overwrite",
+          "display_name": "覆盖已存在文件",
+          "intrinsic_type": "Boolean",
+          "group": "高级选项",
+          "is_advanced": true,
+          "default_type": "Boolean",
+          "default_value": "true",
+          "presets": ["true", "false"],
+          "description": "目标文件已存在时是否直接覆盖，关闭则自动重命名避让"
+        }
+      ],
+      "output_type": "Path",
+      "aliases": [
+        "通用格式转换",
+        "格式转换",
+        "文件格式转换",
+        "图片转PDF",
+        "图像格式转换",
+        "视频格式转换",
+        "格式轉換",
+        "圖片轉PDF",
+        "format convert",
+        "convert format",
+        "convert to pdf",
+        "image converter",
+        "video converter",
+        "フォーマット変換",
+        "形式変換",
+        "파일 형식 변환",
+        "포맷 변환",
+        "Format konvertieren",
+        "Convertir le format"
       ]
     }
   ]

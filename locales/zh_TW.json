@@ -39,6 +39,10 @@
       "display_name": "寫入檔案內容 (FileWrite)",
       "description": "將文字、數據流、圖像或 PDF 儲存寫入到指定檔案，支援自動重名解決"
     },
+    "FormatConvert": {
+      "display_name": "通用格式轉換 (FormatConvert)",
+      "description": "將圖像、文字、多圖或音視訊轉換為 PDF、PNG/JPG/WebP/ICO、MP4/GIF/MP3/WAV 等目標格式"
+    },
     "MoveFile": {
       "display_name": "移動/重命名檔案 (MoveFile)",
       "description": "將檔案或資料夾移動到新目錄或重命名，支援跨磁碟/跨卷移動"

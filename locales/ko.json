@@ -39,6 +39,10 @@
       "display_name": "파일 쓰기 (FileWrite)",
       "description": "텍스트, 바이너리, 이미지 객체 또는 PDF 문서를 지정한 파일에 저장합니다."
     },
+    "FormatConvert": {
+      "display_name": "범용 포맷 변환 (FormatConvert)",
+      "description": "이미지, 다중 이미지, 텍스트, 동영상, 오디오를 PDF, PNG/JPG/WebP/ICO, MP4/GIF, MP3/WAV 형식으로 변환합니다."
+    },
     "MoveFile": {
       "display_name": "파일 이동 (MoveFile)",
       "description": "파일이나 폴더를 다른 디렉터리로 이동하거나 이름을 변경합니다."

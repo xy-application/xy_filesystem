@@ -39,6 +39,10 @@
       "display_name": "Écrire fichier (FileWrite)",
       "description": "Enregistre du contenu texte, binaire, des objets image ou exporte des documents PDF sur disque."
     },
+    "FormatConvert": {
+      "display_name": "Convertir le format (FormatConvert)",
+      "description": "Convertit images, séries d'images, texte, vidéo ou audio vers PDF, PNG/JPG/WebP/ICO, MP4/GIF ou MP3/WAV."
+    },
     "MoveFile": {
       "display_name": "Déplacer fichier (MoveFile)",
       "description": "Déplace ou renomme des fichiers et dossiers sur plusieurs disques et volumes."

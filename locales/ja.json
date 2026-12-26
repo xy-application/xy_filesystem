@@ -39,6 +39,10 @@
       "display_name": "ファイル書込 (FileWrite)",
       "description": "テキスト、バイナリ、画像オブジェクト、またはPDFドキュメントを指定ファイルに保存します。"
     },
+    "FormatConvert": {
+      "display_name": "汎用フォーマット変換 (FormatConvert)",
+      "description": "画像、複数画像、テキスト、動画、音声を PDF、PNG/JPG/WebP/ICO、MP4/GIF、MP3/WAV などに変換します。"
+    },
     "MoveFile": {
       "display_name": "ファイル移動 (MoveFile)",
       "description": "ファイルまたはフォルダを別の場所に移動・名前変更します（ドライブ間移動対応）。"

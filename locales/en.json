@@ -39,6 +39,10 @@
       "display_name": "Write File (FileWrite)",
       "description": "Save text, binary buffers, image matrix objects, or export PDF documents to disk."
     },
+    "FormatConvert": {
+      "display_name": "Format Convert (FormatConvert)",
+      "description": "Convert images, multi-page image sets, text, video, or audio into PDF, PNG/JPG/WebP/ICO, MP4/GIF, or MP3/WAV."
+    },
     "MoveFile": {
       "display_name": "Move File (MoveFile)",
       "description": "Move or rename files and folders across disk drives and volumes."

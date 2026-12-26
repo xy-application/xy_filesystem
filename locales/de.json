@@ -39,6 +39,10 @@
       "display_name": "Datei schreiben (FileWrite)",
       "description": "Speichert Text-, Binär-, Bilddaten oder PDF-Dokumente in einer Datei auf der Festplatte."
     },
+    "FormatConvert": {
+      "display_name": "Format konvertieren (FormatConvert)",
+      "description": "Konvertiert Bilder, Bildserien, Text, Video oder Audio in PDF, PNG/JPG/WebP/ICO, MP4/GIF oder MP3/WAV."
+    },
     "MoveFile": {
       "display_name": "Datei verschieben (MoveFile)",
       "description": "Verschiebt oder benennt Dateien und Ordner laufwerksübergreifend um."
