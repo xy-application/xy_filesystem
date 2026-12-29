@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_filesystem",
   "name": "文件与压缩包管理 (File & Archive)",
-  "version": "0.57.0",
+  "version": "0.57.1",
   "group": "Filesystem",
   "group_icon": "📁",
   "description": "提供文件与文件夹的新建、复制、移动、安全删除/回收站、占用检测、大文本读写、7z/Zip 打包解压及文件夹监视功能",
